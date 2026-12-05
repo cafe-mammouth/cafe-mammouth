@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if titre %}{{ titre }} · {% endif %}{{ site.nom }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<meta property="og:title" content="{{ titre or site.nom }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:type" content="website">
+<link rel="preload" href="/assets/fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body{% if fond == "sombre" %} class="sombre" style="background:var(--encre);color:var(--blanc)"{% endif %}>
+<a href="#contenu" class="sr-only">Aller au contenu</a>
+<header class="wrap entete">
+  <a href="/" class="logo" aria-label="Café Mammouth, accueil">{% set wmSlogan = false %}{% include "wordmark.njk" %}</a>
+  <nav class="menu" aria-label="Menu principal">
+    {%- set liens = [["/", "Le lieu"], ["/origines/", "Les origines"], ["/cooperative/", "La coopérative"], ["/association/", "L'association"], ["/journal/", "Journal"], ["/agenda/", "Agenda"]] %}
+    {%- for lien in liens %}
+    <a href="{{ lien[0] }}"{% if page.url == lien[0] or (lien[0] != "/" and page.url.startsWith(lien[0])) %} aria-current="page"{% endif %}>{{ lien[1] }}</a>
+    {%- endfor %}
+    <a href="/cooperative/#preinscription" class="btn {% if fond == 'sombre' %}btn-pistache{% else %}btn-encre{% endif %}">Je deviens sociétaire</a>
+  </nav>
+</header>
+<main id="contenu">
+{{ content | safe }}
+</main>
+<footer class="pied" id="nouvelles">
+  <div class="wrap section" style="padding-bottom:32px">
+    <div class="deux-col" style="align-items:flex-start">
+      <div class="principal">
+        <h2 class="h" style="font-size:34px">Les nouvelles du Mammouth</h2>
+        <p style="font-size:17px">L'ouverture, les réunions, les premières dates. Une lettre de temps en temps, pas plus.</p>
+      </div>
+      <div class="cote">
+        {% set tallyId = reglages.tally_nouvelles %}{% set tallyTitre = "Inscription aux nouvelles" %}{% include "tally.njk" %}
+      </div>
+    </div>
+    <div class="pied-liens">
+      {% if reglages.instagram %}<a href="{{ reglages.instagram }}" rel="noopener">Instagram</a>{% endif %}
+      {% if reglages.email %}<a href="mailto:{{ reglages.email }}">{{ reglages.email }}</a>{% endif %}
+      <a href="/mentions-legales/">Mentions légales</a>
+      <a href="/confidentialite/">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+<script>
+  // Charge les formulaires Tally (code fourni par Tally)
+  var d = document, w = "https://tally.so/widgets/embed.js", v = function () { "undefined" != typeof Tally ? Tally.loadEmbeds() : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) { e.src = e.dataset.tallySrc; }); };
+  if ("undefined" != typeof Tally) v(); else if (d.querySelector('script[src="' + w + '"]') == null) { var s = d.createElement("script"); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s); }
+</script>
+</body>
+</html>

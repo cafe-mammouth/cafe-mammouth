@@ -1,0 +1,10 @@
+<li>
+  <span class="quand"><time datetime="{{ evt.data.date | dateIso }}">{{ evt.data.date | dateCourte }}</time>{% if evt.data.heure %} · {{ evt.data.heure }}{% endif %}</span>
+  <span class="quoi">
+    {% if evt.data.type %}<span class="etiquette">{{ evt.data.type }}</span>{% endif %}
+    <strong>{{ evt.data.titre }}</strong>
+    {% if evt.data.lieu %}<span>{{ evt.data.lieu }}</span>{% endif %}
+    {% if evt.templateContent | striptags | trim %}<span>{{ evt.templateContent | striptags | trim }}</span>{% endif %}
+    {% if evt.data.lien %}<a href="{{ evt.data.lien }}" rel="noopener" style="font-weight:600">En savoir plus</a>{% endif %}
+  </span>
+</li>

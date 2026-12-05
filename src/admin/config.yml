@@ -1,0 +1,74 @@
+# Interface d'édition du site (Sveltia CMS)
+# Dépôt GitHub : organisation cafe-mammouth
+backend:
+  name: github
+  repo: cafe-mammouth/cafe-mammouth
+  branch: main
+
+locale: fr
+site_url: https://cafemammouth.fr
+display_url: https://cafemammouth.fr
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: journal
+    label: Journal
+    label_singular: Article
+    description: Les articles du blog. Ils apparaissent sur la page Journal et les trois plus récents sur l'accueil.
+    folder: src/journal
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: titre
+    summary: "{{titre}} ({{date}})"
+    sortable_fields: [date, titre]
+    fields:
+      - { label: Titre, name: titre, widget: string }
+      - { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - label: Catégorie
+        name: categorie
+        widget: select
+        required: false
+        options: [Le projet, La coopérative, L'association, Disques, Cuisine, Coulisses]
+      - { label: Résumé (une ou deux phrases), name: resume, widget: text, required: false }
+      - { label: Image principale, name: image, widget: image, required: false }
+      - { label: Description de l'image (pour les personnes aveugles), name: image_alt, widget: string, required: false }
+      - { label: Signé par, name: auteur, widget: string, required: false }
+      - { label: Texte, name: body, widget: markdown }
+
+  - name: agenda
+    label: Agenda
+    label_singular: Date
+    description: Réunions, concerts, cantines. Les dates passées passent toutes seules dans « Déjà passé ».
+    folder: src/agenda
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: titre
+    summary: "{{date}} · {{titre}}"
+    sortable_fields: [date, titre]
+    fields:
+      - { label: Titre, name: titre, widget: string }
+      - { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { label: Heure (par exemple 19 h), name: heure, widget: string, required: false }
+      - label: Type
+        name: type
+        widget: select
+        options: [Réunion de construction, Concert, DJ set, Cantine populaire, Soirée, Autre]
+      - { label: Lieu, name: lieu, widget: string, required: false }
+      - { label: Lien (billetterie, événement…), name: lien, widget: string, required: false }
+      - { label: Description courte, name: body, widget: text, required: false }
+
+  - name: reglages
+    label: Réglages
+    files:
+      - name: reglages
+        label: Réglages du site
+        file: src/_data/reglages.json
+        fields:
+          - { label: Nombre de personnes préinscrites (compteur de la pastille), name: preinscrits, widget: number, value_type: int, min: 0 }
+          - { label: Valeur d'une part (€), name: valeur_part, widget: number, value_type: int, min: 1 }
+          - { label: Lien Instagram, name: instagram, widget: string, required: false }
+          - { label: E-mail de contact, name: email, widget: string, required: false }
+          - { label: Code du formulaire Tally « préinscription », name: tally_preinscription, widget: string, required: false, hint: "Les quelques lettres à la fin du lien Tally, par exemple mRk4Xb" }
+          - { label: Code du formulaire Tally « association », name: tally_association, widget: string, required: false }
+          - { label: Code du formulaire Tally « nouvelles », name: tally_nouvelles, widget: string, required: false }

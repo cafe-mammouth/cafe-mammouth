@@ -1,0 +1,61 @@
+---
+layout: base.njk
+titre: L'association
+fond: sombre
+description: "Un disquaire, des concerts, une cantine populaire : l'association culturelle du Café Mammouth, construite ensemble."
+---
+<section class="wrap" style="padding-top:64px;padding-bottom:72px">
+  <div class="stack" style="gap:24px">
+    <p class="kicker" style="color:var(--pistache)">L'association du Café Mammouth</p>
+    <h1 class="h h-long" style="font-size:clamp(34px,6vw,76px);max-width:1000px">Un disquaire, des concerts, une cantine populaire : on construit ensemble ce qui fera vivre le lieu.</h1>
+    <p class="lead">Le café, c'est la coopérative. La culture et la solidarité, ce sera une association à part, avec son propre projet. Elle n'existe pas encore : c'est le moment d'en être.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:72px">
+  <h2 class="h" style="font-size:clamp(30px,4vw,44px)">Ce qu'on imagine</h2>
+  <div class="grille">
+    <div class="carte" style="background:var(--pistache);color:var(--encre)"><h3 class="h">Le coin disques</h3><p>Musiques alternatives, petits labels, artistes qu'on trouve rarement en physique. Pour chiner, écouter, rester.</p></div>
+    <div class="carte" style="background:var(--rose);color:var(--encre)"><h3 class="h">Concerts et DJ sets</h3><p>De petits concerts, des soirées platines, une soirée événement par mois.</p></div>
+    <div class="carte" style="background:var(--bleu);color:var(--encre)"><h3 class="h">La cantine populaire</h3><p>Une fois par semaine, un plat et un dessert uniques, 100 % végétaux, à petit prix.</p></div>
+    <div class="carte" style="background:var(--sauge);color:var(--encre)"><h3 class="h">Une cuisine partagée</h3><p>Des créneaux pour les associations, par exemple pour préparer des repas pour les personnes sans abri.</p></div>
+  </div>
+  <p style="margin-top:20px;color:var(--gris-texte)">Ce sont des pistes. Le programme, ce sont les réunions qui le décideront.</p>
+</section>
+
+<section style="background:var(--papier);color:var(--encre)">
+  <div class="wrap section">
+    <h2 class="h">Comment ça marche</h2>
+    <div class="grille">
+      <div class="carte"><p class="h" style="font-size:52px;color:var(--fraise)">1</p><h3 class="h">Une direction collégiale</h3><p>Pas de président·e : un collège qui décide ensemble, ouvert à celles et ceux qui s'impliquent.</p></div>
+      <div class="carte"><p class="h" style="font-size:52px;color:var(--fraise)">2</p><h3 class="h">Liée au lieu, pas dépendante</h3><p>Son compte, ses recettes (disques, soirées, cantine, adhésions) et le soutien du café, voté par ses sociétaires.</p></div>
+      <div class="carte"><p class="h" style="font-size:52px;color:var(--fraise)">3</p><h3 class="h">Ouverte aux autres assos</h3><p>Une asso peut la rejoindre, utiliser le lieu par convention, ou devenir sociétaire du café.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="stack">
+    <h2 class="h">Maintenant : les réunions de construction</h2>
+    <p style="font-size:18px;max-width:680px">Trois rencontres ouvertes avant la création, pour écrire le projet à plusieurs. Les comptes rendus seront publiés dans le Journal.</p>
+  </div>
+  {% set reunions = collections.agendaAVenir | parType("Réunion de construction") %}
+  {% if reunions.length %}
+  <ul class="agenda">{% for evt in reunions %}{% include "evenement.njk" %}{% endfor %}</ul>
+  {% else %}
+  <ol class="agenda">
+    <li><span class="quand">Date à venir</span><span class="quoi"><strong>Pourquoi cette asso : envies, publics, valeurs</strong></span></li>
+    <li><span class="quand">Date à venir</span><span class="quoi"><strong>Ce qu'elle fait et avec qui : activités, associations partenaires, cuisine et salle</strong></span></li>
+    <li><span class="quand">Date à venir</span><span class="quoi"><strong>Comment elle fonctionne : collège, adhésion, finances, lien avec le café</strong></span></li>
+  </ol>
+  {% endif %}
+</section>
+
+<section class="wrap" id="rejoindre" style="padding-bottom:96px">
+  <div class="formulaire" style="padding:32px">
+    <h2 class="h" style="font-size:36px;margin-bottom:8px">Ça vous parle ?</h2>
+    <p style="margin-bottom:16px">Être tenu·e au courant, venir aux réunions, ou proposer votre association : dites-le-nous.</p>
+    {% set tallyId = reglages.tally_association %}{% set tallyTitre = "Rejoindre l'association" %}{% include "tally.njk" %}
+    <p style="margin-top:16px"><a href="/cooperative/" style="font-weight:600">Devenir aussi sociétaire du café</a></p>
+  </div>
+</section>

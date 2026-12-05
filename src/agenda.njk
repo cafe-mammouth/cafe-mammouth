@@ -1,0 +1,19 @@
+---
+layout: base.njk
+titre: Agenda
+permalink: /agenda/
+description: "Les prochaines dates du Café Mammouth : réunions, concerts, cantines populaires."
+---
+<section class="wrap section">
+  <p class="kicker">Agenda</p>
+  <h1 class="h" style="font-size:clamp(34px,6vw,64px);margin-top:12px">Les prochaines dates</h1>
+  {% if collections.agendaAVenir.length %}
+  <ul class="agenda">{% for evt in collections.agendaAVenir %}{% include "evenement.njk" %}{% endfor %}</ul>
+  {% else %}
+  <p style="margin-top:24px;font-size:18px">Pas encore de date annoncée. Inscrivez-vous <a href="#nouvelles">aux nouvelles</a> pour être prévenu·e.</p>
+  {% endif %}
+  {% if collections.agendaPasse.length %}
+  <h2 class="h" style="font-size:28px;margin-top:64px">Déjà passé</h2>
+  <ul class="agenda" style="opacity:0.7">{% for evt in collections.agendaPasse.slice(0, 10) %}{% include "evenement.njk" %}{% endfor %}</ul>
+  {% endif %}
+</section>

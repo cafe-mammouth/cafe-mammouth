@@ -1,0 +1,88 @@
+---
+layout: base.njk
+titre: ""
+---
+<section class="wrap hero">
+  <div class="hero-texte">
+    <p class="kicker">Bientôt en centre-ville de Dijon</p>
+    <h1 class="h h-long">Un café-bar, un disquaire, un glacier. Un lieu qui appartient à celles et ceux qui le font vivre.</h1>
+    <p class="lead">On s'y pose pour travailler ou pour lire, on y vient avec les enfants, on écoute des disques, on finit la soirée en concert. Et pour la touche finale, une glace 100 % végétale. Sur une rue piétonne, avec une grande terrasse, et en coopérative : chacun·e peut en devenir sociétaire.</p>
+    <div class="row">
+      <a href="/cooperative/#preinscription" class="btn btn-fraise">Je deviens sociétaire</a>
+      <a href="#nouvelles" class="btn btn-contour">Je suis les nouvelles</a>
+    </div>
+  </div>
+  <img src="/images/logo-coolos.jpg" width="800" height="1032" alt="Coolos, le mammouth du Café Mammouth, verse un café filtre. Café Mammouth : glaces, café, musique et amitiés." class="logo-coolos">
+</section>
+
+<section class="wrap section" id="lieu" style="padding-top:24px">
+  <h2 class="h">Le lieu</h2>
+  <div class="grille">
+    <div class="carte"><h3 class="h">Le café-bar</h3><p>Café de spécialité de Maha Coffee Roasters, cold brew, thé glacé et limonades maison, bière d'une brasserie locale. Pour se poser, travailler, discuter.</p></div>
+    <div class="carte"><h3 class="h">Les disques</h3><p>Musiques alternatives, petits labels, artistes qu'on trouve rarement en physique. On vient chiner, écouter les nouveautés, rester.</p></div>
+    <div class="carte"><h3 class="h">Le soir</h3><p>Petits concerts, DJ sets, apéro en terrasse, et une cantine populaire chaque semaine.</p></div>
+    <div class="carte"><h3 class="h">En famille</h3><p>Un coin jeu pour les enfants, le sirop offert aux plus petits, et un endroit où venir quand on ne sait pas quoi faire en ville.</p></div>
+    <div class="carte"><img src="/images/cake-tranche.jpg" width="900" height="900" alt="Une tranche de cake végétal aux noix et pépites de chocolat" class="vignette" loading="lazy"><h3 class="h">À manger</h3><p>100 % végétal : focaccia et croque-monsieur, pakoras et frites, houmous, muhammara, soupe de nouilles froide.</p></div>
+    <div class="carte"><h3 class="h">La glace, en touche finale</h3><p>Crémeuse, sans lait, faite maison. Des coupes composées sur place et le cornet cuit au gaufrier sous vos yeux.</p></div>
+  </div>
+</section>
+
+<section class="bande-blanche">
+  <div class="wrap section deux-col">
+    <div class="principal">
+      <p class="kicker">D'où on vient</p>
+      <h2 class="h">Un nom hérité d'un collectif de concerts</h2>
+      <p style="font-size:18px;line-height:1.6">Le collectif Mammouth organisait des concerts à Dijon, à prix libre ou à 5 € maximum. Son idée de départ : que la nourriture finance la musique, pour qu'elle n'ait jamais à être rentable. Le Café Mammouth la reprend à l'échelle d'un lieu : la cuisine et le bar paient les charges, la culture reste accessible.</p>
+      <div class="row"><a href="/origines/" class="btn btn-encre">Lire l'histoire</a></div>
+    </div>
+    <blockquote class="citation cote">
+      <p>« Une structure qui n'a pas honte de gagner de l'argent avec la nourriture, pour faire vivre la culture. »</p>
+      <p>Simon, à l'origine du projet</p>
+    </blockquote>
+  </div>
+</section>
+
+<section class="wrap section deux-col" id="cooperative">
+  <div class="principal">
+    <p class="kicker">La coopérative</p>
+    <h2 class="h">Un lieu qui vous appartient aussi</h2>
+    <p style="font-size:18px;line-height:1.6">Le Café Mammouth sera une SCIC, une coopérative où l'équipe, les habitué·es et les associations décident ensemble. Ici, ce n'est pas l'argent qui donne le pouvoir : une personne, une voix. Et l'argent gagné reste dans le lieu. Une part coûte {{ reglages.valeur_part }} €.</p>
+    <div class="row">
+      <a href="/cooperative/" class="btn btn-encre">Comment ça marche</a>
+      <a href="/cooperative/#preinscription" class="btn btn-contour">Je me préinscris</a>
+    </div>
+  </div>
+  {% include "pastille.njk" %}
+</section>
+
+<section class="bande-sombre">
+  <div class="wrap section deux-col">
+    <div class="principal">
+      <p class="kicker" style="color:var(--pistache)">Le volet culturel</p>
+      <h2 class="h h-long">Le disquaire, les concerts et la cantine populaire seront portés par une association, construite ensemble.</h2>
+    </div>
+    <div class="cote"><a href="/association/" class="btn btn-blanc">Découvrir l'association</a></div>
+  </div>
+</section>
+
+{% if collections.agendaAVenir.length %}
+<section class="wrap section">
+  <div class="row" style="justify-content:space-between;align-items:baseline">
+    <h2 class="h">Prochaines dates</h2>
+    <a href="/agenda/" style="font-weight:600">Tout l'agenda</a>
+  </div>
+  <ul class="agenda">
+    {% for evt in collections.agendaAVenir.slice(0, 3) %}{% include "evenement.njk" %}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <div class="row" style="justify-content:space-between;align-items:baseline">
+    <h2 class="h">Journal</h2>
+    <a href="/journal/" style="font-weight:600">Tous les articles</a>
+  </div>
+  <div class="grille">
+    {% for article in collections.articles.slice(0, 3) %}{% include "carte-article.njk" %}{% endfor %}
+  </div>
+</section>

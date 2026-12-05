@@ -1,0 +1,15 @@
+---
+layout: base.njk
+titre: Journal
+permalink: /journal/
+description: "Le journal du Café Mammouth : l'ouverture, les réunions, les disques, les coulisses."
+---
+<section class="wrap section">
+  <p class="kicker">Journal</p>
+  <h1 class="h" style="font-size:clamp(34px,6vw,64px);margin-top:12px">Le récit de l'ouverture, au fil de l'eau</h1>
+  {% if collections.articles.length %}
+  <div class="grille">{% for article in collections.articles %}{% include "carte-article.njk" %}{% endfor %}</div>
+  {% else %}
+  <p style="margin-top:24px">Le premier article arrive bientôt.</p>
+  {% endif %}
+</section>

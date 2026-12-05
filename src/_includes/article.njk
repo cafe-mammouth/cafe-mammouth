@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<article class="article">
+  <a href="/journal/" style="font-weight:600">← Journal</a>
+  {% if categorie %}<p class="etiquette" style="margin-top:24px">{{ categorie }}</p>{% endif %}
+  <h1 class="h">{{ titre }}</h1>
+  <p style="color:#5B5853;margin-bottom:32px"><time datetime="{{ page.date | dateIso }}">{{ page.date | dateLongue }}</time>{% if auteur %} · {{ auteur }}{% endif %}</p>
+  {% if image %}<img src="{{ image }}" alt="{{ image_alt or '' }}" style="border-radius:20px;margin-bottom:32px">{% endif %}
+  <div class="contenu">{{ content | safe }}</div>
+</article>

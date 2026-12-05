@@ -1,0 +1,62 @@
+---
+layout: base.njk
+titre: La coopérative
+description: "Le Café Mammouth sera une SCIC : pourquoi, comment ça marche, et comment devenir sociétaire."
+---
+<section class="wrap hero" style="padding-bottom:40px">
+  <div class="hero-texte">
+    <p class="kicker">La coopérative</p>
+    <h1 class="h h-long">Un lieu qui appartient à celles et ceux qui le font vivre.</h1>
+    <p class="lead">Le Café Mammouth sera une coopérative. Vous pourrez en être sociétaire, avoir votre mot à dire, et l'aider à exister dès le départ. On vous explique tout, simplement.</p>
+  </div>
+  {% include "pastille.njk" %}
+</section>
+<article class="wrap" style="padding-bottom:40px">
+<section class="chapitre"><h2 class="h">Pourquoi une coopérative ?</h2><div>
+<p>Parce que ce lieu est un projet collectif, et qu'il lui faut un cadre qui le protège. Dans une coopérative, pas de patron d'un côté et d'employé·es de l'autre. Celles et ceux qui font tourner le lieu ont un vrai pouvoir de décision, mais ils le partagent avec celles et ceux qui le vivent, et doivent répondre à leurs attentes.</p>
+<p>Surtout, ce ne sont pas celles et ceux qui mettent le plus d'argent qui décident, mais celles et ceux qui font vivre et habitent le lieu.</p>
+<blockquote class="citation citation-blanche" style="margin:8px 0">
+<p>« Je ne serai peut-être pas là pour toujours. Je veux que le lieu puisse continuer sans dépendre de l'ego de la personne, ou des personnes, qui prendront la suite. »</p>
+<p>Simon, à l'origine du projet</p>
+</blockquote>
+<p>Et l'argent gagné reste dans le lieu : au moins 57,5 % des bénéfices sont mis en réserve pour toujours, et ne peuvent pas être partagés. Une part du reste peut soutenir le projet culturel.</p>
+</div></section>
+
+<section class="chapitre"><h2 class="h">Une SCIC, c'est quoi ?</h2><div>
+<p>Une société coopérative d'intérêt collectif. C'est une vraie entreprise, qui paie ses salaires, ses impôts et son loyer, mais qui réunit autour de la même table des gens différents : l'équipe, les client·es, et d'autres partenaires du projet.</p>
+<p>La règle d'or : une personne, une voix. Que vous ayez une part ou vingt, vous pesez autant en assemblée générale.</p>
+</div></section>
+
+<section class="chapitre"><h2 class="h">Qui peut en être ?</h2><div>
+<ul>
+<li>Les habitué·es du lieu, qui viendront boire un café, écouter un disque ou manger une glace.</li>
+<li>L'équipe qui y travaille.</li>
+<li>Les associations, à commencer par celle qui portera le volet culturel.</li>
+<li>Les producteurs, partenaires et structures qui soutiennent le projet.</li>
+</ul>
+<p>Les familles de sociétaires seront écrites dans les statuts, et on les définit maintenant. Le formulaire nous aide à savoir qui veut en être, et comment.</p>
+</div></section>
+
+<section class="chapitre"><h2 class="h">Comment s'investir ?</h2><div>
+<ul>
+<li><strong>Prendre des parts</strong> : une part vaut {{ reglages.valeur_part }} €, pour que tout le monde puisse en être. Une seule suffit pour devenir sociétaire, et vos parts peuvent vous être remboursées si vous partez, selon les règles des statuts.</li>
+<li><strong>Donner du temps</strong> : un coup de main pour les travaux, l'ouverture, les soirées.</li>
+<li><strong>Venir aux réunions</strong> de construction, pour la coopérative comme pour l'association.</li>
+<li><strong>En parler autour de vous</strong> : chaque préinscription compte, aussi pour convaincre la banque.</li>
+</ul>
+</div></section>
+
+<section class="chapitre"><h2 class="h">Un travail payé, pas un placement</h2><div>
+<p>Le travail y est rémunéré : celles et ceux qui s'impliquent le plus dans le lieu peuvent en vivre.</p>
+<p>Mais ce n'est pas un placement. Personne n'y met de l'argent pour en retirer plus, et on ne vous promet aucun rendement. Le lieu reste dans un esprit non lucratif : ce qu'il gagne sert le lieu, son équipe et sa culture. Prendre des parts, c'est le soutenir et avoir son mot à dire sur ce qu'il devient.</p>
+</div></section>
+</article>
+<section class="wrap section deux-col" id="preinscription" style="align-items:flex-start">
+  <div class="stack" style="flex:1 1 320px;min-width:0">
+    <h2 class="h">Je me préinscris</h2>
+    <p style="font-size:18px;line-height:1.55">C'est une intention, sans engagement : rien n'est encaissé maintenant. Vous recevrez le bulletin de souscription quand la coopérative sera créée.</p>
+  </div>
+  <div style="flex:999 1 560px;min-width:0">
+    {% set tallyId = reglages.tally_preinscription %}{% set tallyTitre = "Préinscription comme sociétaire" %}{% include "tally.njk" %}
+  </div>
+</section>

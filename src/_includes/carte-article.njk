@@ -1,0 +1,7 @@
+<a href="{{ article.url }}" class="carte carte-lien">
+  {% if article.data.image %}<img src="{{ article.data.image }}" alt="" class="vignette" loading="lazy">{% else %}<div class="vignette" aria-hidden="true"></div>{% endif %}
+  {% if article.data.categorie %}<p class="etiquette">{{ article.data.categorie }}</p>{% endif %}
+  <h3 class="h">{{ article.data.titre }}</h3>
+  {% if article.data.resume %}<p>{{ article.data.resume }}</p>{% endif %}
+  <p style="font-size:14px;color:#5B5853"><time datetime="{{ article.date | dateIso }}">{{ article.date | dateLongue }}</time></p>
+</a>
