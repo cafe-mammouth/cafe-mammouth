@@ -35,7 +35,14 @@
         <p style="font-size:17px">L'ouverture, les réunions, les premières dates. Une lettre de temps en temps, pas plus.</p>
       </div>
       <div class="cote">
+        {% if reglages.brevo_nouvelles %}
+        <div class="formulaire">
+          <iframe src="{{ reglages.brevo_nouvelles }}" title="Inscription aux nouvelles du Mammouth" loading="lazy" style="min-height:330px"></iframe>
+          <p class="mention-form">Une lettre de temps en temps, pas plus. Désinscription en un clic depuis chaque e-mail.</p>
+        </div>
+        {% else %}
         {% set tallyId = reglages.tally_nouvelles %}{% set tallyTitre = "Inscription aux nouvelles" %}{% include "tally.njk" %}
+        {% endif %}
       </div>
     </div>
     <div class="pied-liens">
