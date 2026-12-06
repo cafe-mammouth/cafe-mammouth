@@ -1,2 +1,5 @@
-{#- Logo texte « Café Mammouth » (fichier d'étude des blocs texte). Version contour blanc sur les fonds sombres. Taille : height sur .wordmark -#}
-<img class="wordmark{% if wmClass %} {{ wmClass }}{% endif %}" src="/images/logo-cafe-mammouth{% if fond == 'sombre' %}-sombre{% endif %}.svg" alt="Café Mammouth" width="850" height="242">
+{#- Logo texte « Café Mammouth » + sous-titre. Le sous-titre est en noir sur fond clair, en crème sur fond sombre. Taille : height sur .wordmark img -#}
+<span class="wordmark{% if wmClass %} {{ wmClass }}{% endif %}">
+  <img src="/images/logo-cafe-mammouth.svg" alt="Café Mammouth" width="830" height="222">
+  {%- if wmSlogan !== false %}<span class="wm-slogan">Glaces Café Musique &amp; Amitiés</span>{% endif %}
+</span>

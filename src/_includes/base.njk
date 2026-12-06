@@ -17,7 +17,7 @@
 <body{% if fond == "sombre" %} class="sombre" style="background:var(--encre);color:var(--blanc)"{% endif %}>
 <a href="#contenu" class="sr-only">Aller au contenu</a>
 <header class="wrap entete">
-  <a href="/" class="logo" aria-label="Café Mammouth, accueil">{% set wmSlogan = false %}{% include "wordmark.njk" %}</a>
+  <a href="/" class="logo" aria-label="Café Mammouth, accueil">{% include "wordmark.njk" %}</a>
   <nav class="menu" aria-label="Menu principal">
     {%- set liens = [["/", "Le lieu"], ["/origines/", "Les origines"], ["/cooperative/", "La coopérative"], ["/association/", "L'association"], ["/journal/", "Journal"], ["/agenda/", "Agenda"]] %}
     {%- for lien in liens %}
