@@ -1,5 +1,5 @@
-{#- Logo texte « Café Mammouth » + sous-titre. Le sous-titre est en noir sur fond clair, en crème sur fond sombre. Taille : height sur .wordmark img -#}
+{#- Logo texte « Café Mammouth » + sous-titre. Sur fond sombre, version à contour blanc. Le sous-titre est en noir sur fond clair, en crème sur fond sombre. Taille : height sur .wordmark img -#}
 <span class="wordmark{% if wmClass %} {{ wmClass }}{% endif %}">
-  <img src="/images/logo-cafe-mammouth.svg" alt="Café Mammouth" width="830" height="222">
+  {% if fond == "sombre" %}<img src="/images/logo-cafe-mammouth-sombre.svg" alt="Café Mammouth" width="854" height="246">{% else %}<img src="/images/logo-cafe-mammouth.svg" alt="Café Mammouth" width="830" height="222">{% endif %}
   {%- if wmSlogan !== false %}<span class="wm-slogan">Glaces Café Musique &amp; Amitiés</span>{% endif %}
 </span>
