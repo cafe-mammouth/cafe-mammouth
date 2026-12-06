@@ -127,6 +127,10 @@ a:hover { color: var(--fraise); }
 .formulaire iframe { width: 100%; border: 0; min-height: 220px; }
 .attente { padding: 24px; border: 1.5px dashed var(--encre); border-radius: 16px; }
 
+/* Logo texte */
+.wordmark { display: block; height: 64px; width: auto; }
+@media (max-width: 600px) { .wordmark { height: 50px; } }
+
 /* Pied de page */
 .pied { background: var(--jaune); color: var(--encre); margin-top: 0; }
 .pied a { color: var(--encre); }
@@ -142,20 +146,4 @@ a:hover { color: var(--fraise); }
   .pastille .h { font-size: 34px; }
 }
 
-/* Logo texte multicolore (piste 1 : doux, couleurs de la charte) */
-.wordmark { display: inline-flex; flex-direction: column; align-items: center; font-family: "Titan One", sans-serif; line-height: 0.95; text-decoration: none; }
-.wm-ligne { display: flex; align-items: baseline; }
-.wm-cafe { font-size: 0.6em; margin-bottom: -0.04em; }
-.wordmark [class^="c"], .wm-accent { text-shadow: 0.035em 0 0 var(--encre), -0.035em 0 0 var(--encre), 0 0.035em 0 var(--encre), 0 -0.035em 0 var(--encre), 0.025em 0.025em 0 var(--encre), -0.025em 0.025em 0 var(--encre), 0.025em -0.025em 0 var(--encre), -0.025em -0.025em 0 var(--encre); }
-.wordmark .cj { color: var(--jaune); }
-.wordmark .ct { color: var(--tomate); }
-.wordmark .cb { color: var(--bleu); }
-.wordmark .cs { color: var(--sauge); }
-.wordmark .cr { color: var(--rose); }
-.wm-e { position: relative; display: inline-block; }
-.wm-accent { position: absolute; left: 0; top: 0; color: var(--rose); clip-path: polygon(-30% -80%, 130% -80%, 130% 30%, -30% 30%); }
-.wm-disque { width: 0.74em; height: 0.74em; margin: 0 0.03em; align-self: center; transform: translateY(0.07em); }
-.wm-slogan { font-size: 0.17em; color: var(--encre); margin-top: 0.3em; white-space: nowrap; letter-spacing: 0.01em; }
-.bande-sombre .wm-slogan { color: var(--blanc); }
 .logo { font-size: 40px; }
-.sombre .wm-disque circle:first-child, .bande-sombre .wm-disque circle:first-child { stroke: var(--blanc); stroke-width: 3; }
