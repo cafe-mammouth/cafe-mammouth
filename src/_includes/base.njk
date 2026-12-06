@@ -11,6 +11,8 @@
 <link rel="preload" href="/assets/fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
+{% if reglages.brevo_nouvelles %}<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+<link rel="stylesheet" href="/assets/nouvelles.css">{% endif %}
 </head>
 <body{% if fond == "sombre" %} class="sombre" style="background:var(--encre);color:var(--blanc)"{% endif %}>
 <a href="#contenu" class="sr-only">Aller au contenu</a>
@@ -29,21 +31,11 @@
 </main>
 <footer class="pied" id="nouvelles">
   <div class="wrap section" style="padding-bottom:32px">
-    <div class="deux-col" style="align-items:flex-start">
-      <div class="principal">
-        <h2 class="h" style="font-size:34px">Les nouvelles du Mammouth</h2>
-        <p style="font-size:17px">L'ouverture, les réunions, les premières dates. Une lettre de temps en temps, pas plus.</p>
-      </div>
-      <div class="cote">
-        {% if reglages.brevo_nouvelles %}
-        <div class="formulaire">
-          <iframe src="{{ reglages.brevo_nouvelles }}" title="Inscription aux nouvelles du Mammouth" loading="lazy" style="min-height:330px"></iframe>
-          <p class="mention-form">Une lettre de temps en temps, pas plus. Désinscription en un clic depuis chaque e-mail.</p>
-        </div>
-        {% else %}
-        {% set tallyId = reglages.tally_nouvelles %}{% set tallyTitre = "Inscription aux nouvelles" %}{% include "tally.njk" %}
-        {% endif %}
-      </div>
+    <div class="nl-zone">
+      <h2 class="h" style="font-size:34px">Les nouvelles du Mammouth</h2>
+      <p style="font-size:17px">L'ouverture, les réunions, les premières dates. Une lettre de temps en temps, pas plus.</p>
+      {% if reglages.brevo_nouvelles %}{% include "brevo-nouvelles.njk" %}{% else %}
+      {% set tallyId = reglages.tally_nouvelles %}{% set tallyTitre = "Inscription aux nouvelles" %}{% include "tally.njk" %}{% endif %}
     </div>
     <div class="pied-liens">
       {% if reglages.instagram %}<a href="{{ reglages.instagram }}" rel="noopener">Instagram</a>{% endif %}
@@ -58,5 +50,22 @@
   var d = document, w = "https://tally.so/widgets/embed.js", v = function () { "undefined" != typeof Tally ? Tally.loadEmbeds() : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) { e.src = e.dataset.tallySrc; }); };
   if ("undefined" != typeof Tally) v(); else if (d.querySelector('script[src="' + w + '"]') == null) { var s = d.createElement("script"); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s); }
 </script>
+{% if reglages.brevo_nouvelles %}
+<script>
+  // Messages du formulaire Brevo (code fourni par Brevo)
+  window.LOCALE = 'fr';
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "Cette adresse ne semble pas valide. Vérifie-la et réessaie.";
+  window.REQUIRED_ERROR_MESSAGE = "Ce champ est obligatoire.";
+  window.GENERIC_INVALID_MESSAGE = "Les informations ne sont pas valides. Vérifie et réessaie.";
+  window.INVALID_NUMBER = window.GENERIC_INVALID_MESSAGE;
+  window.INVALID_DATE = "Date non valide";
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Choisis un code pays';
+  window.REQUIRED_MULTISELECT_MESSAGE = 'Choisis au moins une option';
+  window.translation = { common: { selectedList: '{quantity} liste sélectionnée', selectedLists: '{quantity} listes sélectionnées', selectedOption: '{quantity} sélectionné', selectedOptions: '{quantity} sélectionnés' } };
+  var AUTOHIDE = Boolean(0);
+</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
 </body>
 </html>

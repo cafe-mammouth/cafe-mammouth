@@ -1,0 +1,69 @@
+{# Formulaire Brevo « Les nouvelles du Mammouth » : code Brevo d'origine, nettoyé et restylé (voir style.css, section Nouvelles). #}
+<div class="sib-form nl">
+  <div id="sib-form-container" class="sib-form-container">
+    <div id="error-message" class="sib-form-message-panel nl-message nl-message--erreur">
+      <div class="sib-form-message-panel__text">
+        <span class="sib-form-message-panel__inner-text">Oups, l'inscription n'a pas marché. Vérifie ton adresse et réessaie.</span>
+      </div>
+    </div>
+    <div id="success-message" class="sib-form-message-panel nl-message nl-message--ok">
+      <div class="sib-form-message-panel__text">
+        <span class="sib-form-message-panel__inner-text">Merci ! Vérifie ta boîte mail pour confirmer ton inscription 🦣</span>
+      </div>
+    </div>
+    <div id="sib-container" class="sib-container--large sib-container--vertical nl-boite">
+      <form id="sib-form" method="POST" action="{{ reglages.brevo_nouvelles }}" data-type="subscription">
+        <div class="sib-input sib-form-block">
+          <div class="form__entry entry_block">
+            <div class="form__label-row">
+              <label class="entry__label nl-label" for="EMAIL" data-required="*">Ton adresse e-mail</label>
+              <div class="entry__field nl-ligne">
+                <input class="input nl-champ" type="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="camille@exemple.fr" data-required="true" required>
+                <button class="sib-form-block__button sib-form-block__button-with-loader nl-bouton" form="sib-form" type="submit">
+                  <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>
+                  Je m'inscris
+                </button>
+              </div>
+            </div>
+            <label class="entry__error entry__error--primary nl-erreur"></label>
+          </div>
+        </div>
+
+        <div class="sib-optin sib-form-block" data-required="true">
+          <div class="form__entry entry_mcq">
+            <div class="form__label-row">
+              <div class="entry__choice">
+                <label class="nl-case">
+                  <input type="checkbox" class="input_replaced" value="1" id="OPT_IN" name="OPT_IN" required>
+                  <span class="checkbox checkbox_tick_positive"></span><span>J'accepte de recevoir les nouvelles du Café Mammouth. Désinscription en un clic depuis chaque e-mail.</span>
+                </label>
+              </div>
+            </div>
+            <label class="entry__error entry__error--primary nl-erreur"></label>
+          </div>
+        </div>
+
+        <div class="sib-captcha sib-form-block">
+          <div class="form__entry entry_block">
+            <div class="form__label-row">
+              <script>
+                function handleCaptchaResponse() {
+                  var event = new Event('captchaChange');
+                  document.getElementById('sib-captcha').dispatchEvent(event);
+                  window.grecaptcha = window.turnstile;
+                }
+              </script>
+              <div class="cf-turnstile g-recaptcha" data-sitekey="{{ reglages.turnstile_site_key }}" id="sib-captcha" data-callback="handleCaptchaResponse" data-language="fr" data-size="flexible"></div>
+            </div>
+            <label class="entry__error entry__error--primary nl-erreur"></label>
+          </div>
+        </div>
+
+        <p class="nl-mention">Les adresses sont gérées par Brevo, qui envoie la lettre pour nous. <a href="/confidentialite/">En savoir plus</a>.</p>
+
+        <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="fr">
+      </form>
+    </div>
+  </div>
+</div>

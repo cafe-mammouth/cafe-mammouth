@@ -1,0 +1,44 @@
+/* Formulaire « Les nouvelles du Mammouth » (Brevo), restylé aux couleurs du site.
+   Chargé après sib-styles.css pour l'emporter sur le style par défaut de Brevo. */
+.nl-zone { max-width: 680px; display: flex; flex-direction: column; gap: 16px; }
+
+.sib-form.nl { padding: 0; text-align: left; font-family: inherit; background: transparent; }
+.nl .sib-form-container, .nl #sib-container.nl-boite { max-width: none; padding: 0; margin: 0; background: transparent; border: 0; border-radius: 0; text-align: left; }
+.nl .sib-form-block { padding: 0; margin: 0 0 14px; }
+.nl .form__entry, .nl .form__label-row { margin: 0; }
+
+.nl .nl-label { display: block; font-family: inherit; font-weight: 600; font-size: 15px; color: var(--encre); margin-bottom: 8px; }
+.nl .entry__label::after { content: none; }
+
+.nl .nl-ligne { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; border: 0; background: none; box-shadow: none; }
+.nl .nl-champ { flex: 1 1 260px; min-height: 52px; padding: 0 20px; border: 1.5px solid var(--encre); border-radius: 999px; background: var(--blanc); color: var(--encre); font: inherit; font-size: 16px; box-shadow: none; }
+.nl .nl-champ::placeholder { color: #8a817a; font-family: inherit; }
+.nl .nl-champ:focus { outline: 3px solid var(--encre); outline-offset: 2px; }
+
+.nl .nl-bouton { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px; margin: 0; border: 0; border-radius: 999px; background: var(--encre); color: var(--jaune); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+.nl .nl-bouton:hover { filter: brightness(1.25); }
+.nl .nl-bouton .icon { width: 18px; height: 18px; fill: currentColor; }
+
+.nl .nl-case { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--encre); cursor: pointer; }
+.nl .nl-case .checkbox { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; border: 1.5px solid var(--encre); border-radius: 6px; background: var(--blanc); }
+.nl .entry__choice { margin: 0; padding: 0; }
+
+.nl .cf-turnstile { margin: 0; }
+.nl .nl-mention { margin: 0; font-size: 13px; opacity: 0.8; }
+.nl .nl-mention a { color: inherit; text-decoration: underline; }
+
+.nl .nl-erreur:not(:empty) { display: block; margin-top: 8px; padding: 8px 14px; border-radius: 12px; background: var(--blanc); color: #8a1f12; font-size: 14px; border: 0; }
+.nl .nl-erreur:empty { display: none; }
+
+.nl .nl-message { max-width: none; margin: 0 0 14px; padding: 14px 18px; border: 1.5px solid var(--encre); border-radius: 16px; font-family: inherit; font-size: 15px; text-align: left; }
+.nl .nl-message--ok { background: var(--blanc); color: var(--encre); }
+.nl .nl-message--erreur { background: var(--blanc); color: #8a1f12; }
+.nl .sib-form-message-panel { display: none; }
+.nl .sib-form-message-panel--active { display: block; }
+.nl .sib-form-message-panel__text { display: block; padding: 0; }
+.nl .input--hidden { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.nl .nl-case { position: relative; }
+.nl .nl-case .input_replaced { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; }
+.nl .nl-case .input_replaced:checked + .checkbox { background: var(--encre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23F2C744' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+.nl .nl-case .input_replaced:focus-visible + .checkbox { outline: 3px solid var(--encre); outline-offset: 2px; }
+.nl .sib-hide-loader-icon { display: none; }
