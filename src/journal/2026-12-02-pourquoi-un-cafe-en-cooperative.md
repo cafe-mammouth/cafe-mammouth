@@ -3,7 +3,10 @@ titre: Pourquoi un café en coopérative ?
 date: 2026-12-02
 categorie: Le projet
 resume: Pas de patron d'un côté et d'employés de l'autre, et pas de pouvoir pour ceux qui mettent le plus d'argent.
-auteur: Simon
+une: true
+image: /images/uploads/g348.png
+image_alt: ''
+auteur: Saman
 ---
 
 Le Café Mammouth sera une SCIC, une société coopérative d'intérêt collectif. Voici pourquoi.
