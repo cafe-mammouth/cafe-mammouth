@@ -4,6 +4,7 @@ backend:
   name: github
   repo: cafe-mammouth/cafe-mammouth
   branch: main
+  site_domain: cafe-mammouth.netlify.app
 
 locale: fr
 site_url: https://cafemammouth.fr
