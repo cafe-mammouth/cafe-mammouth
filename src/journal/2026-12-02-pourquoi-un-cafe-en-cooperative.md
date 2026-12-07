@@ -4,8 +4,8 @@ date: 2026-12-02
 categorie: Le projet
 resume: Pas de patron d'un côté et d'employés de l'autre, et pas de pouvoir pour ceux qui mettent le plus d'argent.
 une: true
-image: /images/uploads/g348.png
-image_alt: ''
+image: /images/uploads/cafe mammouth base.webp
+image_alt: cafe mammouthg ecrit en lettre colorées avec un disque a la place du O, sous titré de glaces café musique et amitiés, avec en dessous la mascotte dans duex posture, c'est un mammouth style dessin animé des années 30 l'un sert du cafe l'autre sort un disque d'une poschette.
 auteur: Saman
 ---
 
