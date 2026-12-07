@@ -1,0 +1,14 @@
+{#- Article en ligne (page Journal) : image d'un côté, texte de l'autre, en quinconce sur ordinateur, empilé sur téléphone. -#}
+<a href="{{ article.url }}" class="carte carte-lien article-ligne{% if une %} article-une{% endif %}">
+  <div class="article-ligne-image">
+    {% if article.data.image %}<img src="{{ article.data.image }}" alt="{{ article.data.image_alt or '' }}" class="vignette" loading="lazy">{% else %}<div class="vignette" aria-hidden="true"></div>{% endif %}
+  </div>
+  <div class="article-ligne-texte">
+    {% if une %}<p class="kicker">À la une</p>{% endif %}
+    {% if article.data.categorie %}<p class="etiquette">{{ article.data.categorie }}</p>{% endif %}
+    {% if une %}<h2 class="h">{{ article.data.titre }}</h2>{% else %}<h3 class="h">{{ article.data.titre }}</h3>{% endif %}
+    {% if article.data.resume %}<p>{{ article.data.resume }}</p>{% endif %}
+    <p class="article-ligne-date"><time datetime="{{ article.date | dateIso }}">{{ article.date | dateLongue }}</time>{% if article.data.auteur %} · {{ article.data.auteur }}{% endif %}</p>
+    <span class="article-ligne-lire">Lire l'article →</span>
+  </div>
+</a>

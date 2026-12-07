@@ -13,6 +13,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dateCourte", fr({ weekday: "short", day: "numeric", month: "short" }));
   eleventyConfig.addFilter("dateIso", (value) => new Date(value).toISOString().slice(0, 10));
 
+  // Article à la une : le plus récent coché « à la une », sinon le plus récent tout court
+  eleventyConfig.addFilter("aLaUne", (articles) => (articles || []).find((a) => a.data.une) || (articles || [])[0]);
+
   eleventyConfig.addFilter("parType", (items, type) => (items || []).filter((i) => i.data.type === type));
 
   // Articles du Journal, du plus récent au plus ancien

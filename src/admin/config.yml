@@ -31,6 +31,7 @@ collections:
         required: false
         options: [Le projet, La coopérative, L'association, Disques, Cuisine, Coulisses]
       - { label: Résumé (une ou deux phrases), name: resume, widget: text, required: false }
+      - { label: Mettre à la une sur la page Journal, name: une, widget: boolean, required: false, default: false, hint: "Sinon, c'est l'article le plus récent qui est à la une." }
       - { label: Image principale, name: image, widget: image, required: false }
       - { label: Description de l'image (pour les personnes aveugles), name: image_alt, widget: string, required: false }
       - { label: Signé par, name: auteur, widget: string, required: false }

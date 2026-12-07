@@ -8,7 +8,12 @@ description: "Le journal du Café Mammouth : l'ouverture, les réunions, les dis
   <p class="kicker">Journal</p>
   <h1 class="h" style="font-size:clamp(34px,6vw,64px);margin-top:12px">Le récit de l'ouverture, au fil de l'eau</h1>
   {% if collections.articles.length %}
-  <div class="grille">{% for article in collections.articles %}{% include "carte-article.njk" %}{% endfor %}</div>
+  {% set aLaUne = collections.articles | aLaUne %}
+  <div class="journal-liste">
+    {% set article = aLaUne %}{% set une = true %}{% include "carte-article-ligne.njk" %}
+    {% set une = false %}
+    {% for article in collections.articles %}{% if article.url != aLaUne.url %}{% include "carte-article-ligne.njk" %}{% endif %}{% endfor %}
+  </div>
   {% else %}
   <p style="margin-top:24px">Le premier article arrive bientôt.</p>
   {% endif %}
