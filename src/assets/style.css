@@ -141,7 +141,7 @@ a:hover { color: var(--fraise); }
 .journal-liste .article-ligne:not(.article-une):nth-child(odd) .article-ligne-image { order: 2; }
 .journal-liste .article-ligne:not(.article-une):nth-child(odd) .article-ligne-texte { padding: 8px 0 8px 12px; }
 /* à la une : image plus large, titre plus grand */
-.article-une { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; padding: 24px; }
+.article-une { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; padding: 24px; }
 .article-une .article-ligne-image .vignette { aspect-ratio: 3 / 2; }
 .article-une h2 { font-size: clamp(30px, 3.4vw, 44px); }
 .article-une .article-ligne-texte > p:not(.kicker):not(.etiquette):not(.article-ligne-date) { font-size: 18px; }
