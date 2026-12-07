@@ -149,7 +149,6 @@ a:hover { color: var(--fraise); }
   .article-ligne, .article-une, .journal-liste .article-ligne:not(.article-une):nth-child(odd) { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
   .journal-liste .article-ligne .article-ligne-image { order: 0 !important; }
   .article-ligne-texte, .journal-liste .article-ligne:not(.article-une):nth-child(odd) .article-ligne-texte { padding: 0 4px 4px; }
-  .article-ligne-image .vignette, .article-une .article-ligne-image .vignette { aspect-ratio: 4 / 3; }
 }
 
 /* Logo texte */
