@@ -21,9 +21,11 @@ Celles et ceux qui font tourner le lieu auront un vrai pouvoir de décision, mai
 
 Dans une coopérative, une personne égale une voix. Ce ne sont pas celles et ceux qui mettent le plus d'argent qui décident, mais celles et ceux qui font vivre et habitent le lieu.
 
-## Pour que le lieu me survive
+## Un lieu qui ne dépend de personne
 
-Je ne serai peut-être pas là pour toujours. Je veux que le lieu puisse continuer sans dépendre de l'ego de la personne, ou des personnes, qui prendront la suite.
+Le Café Mammouth ne doit pas reposer sur une ou deux personnes. On y décide ensemble, régulièrement : le pouvoir se dilue, et les savoirs sur le fonctionnement du lieu circulent au lieu de rester dans quelques têtes.
+
+Si quelqu'un de très investi, financièrement ou au quotidien, choisit de partir, pour des raisons personnelles ou parce que le fonctionnement ne lui convient plus, il ne peut pas emporter le lieu avec lui : ni en gardant pour lui ce qu'il est seul à savoir, ni en se servant de son pouvoir de décision pour tout arrêter.
 
 ## Un travail payé, pas un placement
 
