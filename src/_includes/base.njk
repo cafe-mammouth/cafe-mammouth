@@ -10,9 +10,9 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/dm-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={{ build.version }}">
 {% if reglages.brevo_nouvelles %}<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-<link rel="stylesheet" href="/assets/nouvelles.css">{% endif %}
+<link rel="stylesheet" href="/assets/nouvelles.css?v={{ build.version }}">{% endif %}
 </head>
 <body{% if fond == "sombre" %} class="sombre" style="background:var(--encre);color:var(--blanc)"{% endif %}>
 <a href="#contenu" class="sr-only">Aller au contenu</a>
