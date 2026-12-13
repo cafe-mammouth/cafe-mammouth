@@ -82,7 +82,7 @@ titre: ""
     <h2 class="h">Journal</h2>
     <a href="/journal/" style="font-weight:600">Tous les articles</a>
   </div>
-  <div class="grille">
+  <div class="grille grille-journal">
     {% for article in collections.articles.slice(0, 3) %}{% include "carte-article.njk" %}{% endfor %}
   </div>
 </section>
