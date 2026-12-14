@@ -67,5 +67,7 @@
 <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 {% endif %}
+{% if reglages.cf_analytics_token %}<!-- Cloudflare Web Analytics, sans cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ reglages.cf_analytics_token }}"}'></script>{% endif %}
 </body>
 </html>
