@@ -3,7 +3,7 @@ titre: "Le propriétaire a appelé, et un double vinyle est à gagner"
 date: 2026-12-25
 categorie: Le local
 resume: "Le local n'est pas perdu, le financement avance, et un double vinyle de Pop Sympathie est à gagner jusqu'au 28 décembre."
-image: /images/pop-sympathie.jpg
+image: /images/pop-sympathie-vinyle.jpg
 image_alt: "Une main tient la pochette du double vinyle Pop Sympathie devant un sapin de Noël décoré. L'illustration, en bleus et rose pâle, montre une chambre vue en perspective : une grande bouche rouge, un téléphone à cadran décroché, une télé qui grésille sur une colonne, une raquette, un tourne-disque, et le titre écrit en lettres néon."
 auteur: Saman
 ---
