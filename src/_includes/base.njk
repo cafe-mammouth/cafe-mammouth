@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if titre %}{{ titre }} · {% endif %}{{ site.nom }}</title>
 <meta name="description" content="{{ description or site.description }}">
+{% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <meta property="og:title" content="{{ titre or site.nom }}">
 <meta property="og:description" content="{{ description or site.description }}">
 <meta property="og:type" content="website">
